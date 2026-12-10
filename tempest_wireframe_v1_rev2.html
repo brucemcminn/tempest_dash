@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tempest — Wireframe V2</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap');
+
+  :root {
+    --bg:        #0b0f18;
+    --surface:   #111827;
+    --surface2:  #0d1520;
+    --border:    #1e2d40;
+    --border2:   #253545;
+    --text-hi:   #d4e5f5;
+    --text-mid:  #7a9ab8;
+    --text-lo:   #3a5570;
+    --cyan:      #00d4ff;
+    --orange:    #ff6b35;
+    --blue:      #4ca8ff;
+    --green:     #00c896;
+    --yellow:    #ffd166;
+    --purple:    #c084fc;
+    --wind:      #90cce8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text-hi);
+    font-family: 'IBM Plex Sans', sans-serif;
+    padding: 30px 30px 70px;
+  }
+
+  /* ── DOC HEADER ── */
+  .doc-header { margin-bottom: 24px; }
+  .doc-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--cyan);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  .doc-sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--text-lo);
+  }
+
+  /* ── REPORT SHELL ── */
+  .report {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 16px 60px #00000088;
+    max-width: 1160px;
+  }
+
+  /* title bar */
+  .rpt-bar {
+    background: var(--surface2);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+  .rpt-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--text-hi);
+    letter-spacing: 0.1em;
+  }
+  .rpt-meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--text-lo);
+  }
+
+  /* slicer bar */
+  .slicer {
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    padding: 6px 20px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .sl-lbl {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--text-lo);
+    margin-right: 2px;
+  }
+  .sl-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    padding: 3px 10px;
+    border-radius: 2px;
+    border: 1px solid var(--border2);
+    color: var(--text-lo);
+    background: transparent;
+    cursor: default;
+  }
+  .sl-btn.on {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    background: #00d4ff0d;
+  }
+  .sl-div { width:1px; height:18px; background: var(--border); margin: 0 6px; }
+  .sl-date {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--text-hi);
+    border: 1px solid var(--border2);
+    padding: 3px 12px;
+    border-radius: 2px;
+    background: var(--surface);
+  }
+  .sl-hint {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 10px;
+    color: var(--text-lo);
+    font-style: italic;
+    margin-left: 4px;
+  }
+
+  /* ── BODY ── */
+  .body {
+    display: flex;
+    height: 660px;
+  }
+
+  /* LEFT */
+  .left {
+    flex: 2.1;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+    gap: 11px;
+  }
+
+  /* RIGHT */
+  .right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+    gap: 11px;
+  }
+
+  /* ── TILE ── */
+  .tile {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 10px 13px;
+    position: relative;
+  }
+  .tile.grow { flex: 1; overflow: hidden; }
+
+  .tlbl {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--text-mid);
+    margin-bottom: 8px;
+    letter-spacing: 0.05em;
+  }
+
+  .vztype {
+    position: absolute;
+    top: 9px; right: 11px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    color: var(--text-lo);
+  }
+
+  .ca {
+    border-radius: 2px;
+    overflow: hidden;
+    background: #070b12;
+  }
+
+  /* ── RECORDS STRIP ── */
+  .records {
+    display: flex;
+    gap: 9px;
+    flex-shrink: 0;
+  }
+  .rec {
+    flex: 1;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 9px 11px;
+    text-align: center;
+  }
+  .rec-val {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.1;
+    margin-bottom: 3px;
+  }
+  .rec-lbl {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    color: var(--text-lo);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .rec-date {
+    font-size: 9px;
+    color: var(--text-lo);
+    margin-top: 2px;
+    font-style: italic;
+  }
+
+  /* ── BOTTOM ROW ── */
+  .brow { display: flex; gap: 11px; flex-shrink: 0; height: 158px; }
+  .brow .tile { flex: 1; }
+
+  /* ── RIGHT PANEL ── */
+  .day-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 12px 14px;
+    flex-shrink: 0;
+  }
+  .day-dt {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 16px;
+    color: var(--text-hi);
+    margin-bottom: 2px;
+  }
+  .day-sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    color: var(--text-lo);
+    margin-bottom: 10px;
+  }
+  .dm {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-top: 1px solid var(--border);
+  }
+  .dm-lbl { font-size: 11px; color: var(--text-mid); }
+  .dm-sub { font-size: 9px; color: var(--text-lo); margin-top: 1px; }
+  .dm-val {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 18px;
+    font-weight: 600;
+    text-align: right;
+  }
+
+  /* ── COLORS ── */
+  .c-temp     { color: var(--orange); }
+  .c-rain     { color: var(--blue); }
+  .c-wind     { color: var(--wind); }
+  .c-humid    { color: var(--cyan); }
+  .c-uv       { color: var(--yellow); }
+  .c-pressure { color: var(--purple); }
+
+  /* ── annotation text in SVGs ── */
+  .ann {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+  }
+  .ann-sm {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8px;
+  }
+
+  /* ── EXPAND NOTE ── */
+  .expand {
+    margin-top: 20px;
+    padding: 14px 18px;
+    background: #0a0f18;
+    border: 1px dashed #1a3050;
+    border-radius: 5px;
+    max-width: 1160px;
+  }
+  .expand-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--text-lo);
+    letter-spacing: 0.12em;
+    margin-bottom: 10px;
+  }
+  .expand-grid { display: flex; gap: 12px; }
+  .ep {
+    flex: 1;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 10px 12px;
+  }
+  .ep-name {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--text-lo);
+    margin-bottom: 6px;
+  }
+  .ep-item {
+    font-size: 11px;
+    color: var(--text-lo);
+    margin-bottom: 4px;
+    line-height: 1.4;
+  }
+  .ep-item span { color: var(--text-mid); }
+
+</style>
+</head>
+<body>
+
+<div class="doc-header">
+  <div class="doc-title">Tempest · Power BI Wireframe · V1 Historical — Revised</div>
+  <div class="doc-sub">larger text · no duplicate temp · right panel = new info for selected day</div>
+</div>
+
+<div class="report">
+
+  <!-- title bar -->
+  <div class="rpt-bar">
+    <div class="rpt-title">⚡ TEMPEST WEATHER · BELLINGHAM WA · HISTORICAL</div>
+    <div class="rpt-meta">May 2023 – Mar 2026 &nbsp;·&nbsp; 272K observations &nbsp;·&nbsp; 5-min intervals</div>
+  </div>
+
+  <!-- slicer -->
+  <div class="slicer">
+    <span class="sl-lbl">RANGE</span>
+    <button class="sl-btn">30D</button>
+    <button class="sl-btn">90D</button>
+    <button class="sl-btn">1Y</button>
+    <button class="sl-btn on">ALL</button>
+    <div class="sl-div"></div>
+    <span class="sl-lbl">SELECTED DAY</span>
+    <div class="sl-date">Feb 12, 2024</div>
+    <span class="sl-hint">← click any point on the trend charts to update right panel</span>
+  </div>
+
+  <div class="body">
+
+    <!-- ══════════ LEFT ══════════ -->
+    <div class="left">
+
+      <!-- Records -->
+      <div class="records">
+        <div class="rec">
+          <div class="rec-val c-temp">107°</div>
+          <div class="rec-lbl">Hottest</div>
+          <div class="rec-date">Jun 28 2024</div>
+        </div>
+        <div class="rec">
+          <div class="rec-val c-humid">18°</div>
+          <div class="rec-lbl">Coldest</div>
+          <div class="rec-date">Jan 13 2024</div>
+        </div>
+        <div class="rec">
+          <div class="rec-val c-wind">38 mph</div>
+          <div class="rec-lbl">Max Gust</div>
+          <div class="rec-date">Nov 4 2023</div>
+        </div>
+        <div class="rec">
+          <div class="rec-val c-rain">2.81"</div>
+          <div class="rec-lbl">Wettest Day</div>
+          <div class="rec-date">Dec 27 2023</div>
+        </div>
+        <div class="rec">
+          <div class="rec-val c-uv">7.8</div>
+          <div class="rec-lbl">Peak UV</div>
+          <div class="rec-date">Jul 15 2023</div>
+        </div>
+      </div>
+
+      <!-- TEMP hero chart -->
+      <div class="tile grow">
+        <div class="tlbl">Temperature °F — daily hi / avg / lo + 30-day moving avg</div>
+        <div class="vztype">LINE + AREA BAND</div>
+        <div class="ca" style="height: calc(100% - 28px);">
+          <svg viewBox="0 0 700 170" preserveAspectRatio="none" style="width:100%;height:100%;">
+            <defs>
+              <linearGradient id="tband" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%"   stop-color="#ff6b35" stop-opacity="0.18"/>
+                <stop offset="100%" stop-color="#4ca8ff" stop-opacity="0.04"/>
+              </linearGradient>
+            </defs>
+            <!-- summer shading -->
+            <rect x="195" y="0" width="135" height="170" fill="#ffd166" fill-opacity="0.022"/>
+            <rect x="540" y="0" width="110" height="170" fill="#ffd166" fill-opacity="0.022"/>
+
+            <!-- hi/lo band -->
+            <path d="
+              M0,128 C50,114 100,96 160,84 C210,74 255,62 305,55
+              C355,47 405,46 455,54 C505,62 555,75 610,83
+              C645,88 675,87 700,85
+              L700,142 C675,145 645,147 610,150
+              C555,154 505,160 455,158
+              C405,155 355,150 305,144
+              C255,138 210,134 160,130
+              C100,126 50,130 0,134 Z"
+              fill="url(#tband)"/>
+
+            <!-- avg line -->
+            <path d="M0,131 C50,117 100,101 160,90 C210,81 255,70 305,63
+                     C355,55 405,54 455,62 C505,70 555,82 610,90
+                     C645,95 675,94 700,92"
+              stroke="#ff6b35" stroke-width="2" fill="none" stroke-opacity="0.9"/>
+
+            <!-- 30d MA dashed -->
+            <path d="M70,126 C140,116 210,104 280,97 C340,91 400,89 460,93
+                     C520,97 575,105 630,108 C660,110 682,108 700,107"
+              stroke="#00d4ff" stroke-width="1.2" fill="none"
+              stroke-dasharray="5,3" stroke-opacity="0.5"/>
+
+            <!-- selected day marker -->
+            <line x1="312" y1="0" x2="312" y2="170"
+              stroke="#ffffff" stroke-width="0.8" stroke-opacity="0.15" stroke-dasharray="3,5"/>
+            <circle cx="312" cy="63" r="4" fill="#ffffff" fill-opacity="0.25"/>
+
+            <!-- x labels -->
+            <text x="6"   y="165" class="ann" fill="#4a7090">May 23</text>
+            <text x="148" y="165" class="ann" fill="#4a7090">Sep 23</text>
+            <text x="276" y="165" class="ann" fill="#4a7090">Jan 24</text>
+            <text x="414" y="165" class="ann" fill="#4a7090">Jul 24</text>
+            <text x="538" y="165" class="ann" fill="#4a7090">Jan 25</text>
+            <text x="652" y="165" class="ann" fill="#4a7090">Now</text>
+
+            <!-- y labels -->
+            <text x="6" y="14"  class="ann" fill="#4a7090">90°</text>
+            <text x="6" y="90"  class="ann" fill="#4a7090">55°</text>
+            <text x="6" y="160" class="ann" fill="#4a7090">20°</text>
+
+            <!-- legend -->
+            <line x1="540" y1="14" x2="565" y2="14" stroke="#ff6b35" stroke-width="2"/>
+            <text x="570" y="18" class="ann-sm" fill="#7a9ab8">daily avg</text>
+            <line x1="540" y1="28" x2="565" y2="28" stroke="#00d4ff" stroke-width="1.2" stroke-dasharray="4,3"/>
+            <text x="570" y="32" class="ann-sm" fill="#7a9ab8">30-day MA</text>
+            <rect x="540" y="38" width="25" height="8" fill="#ff6b35" fill-opacity="0.15"/>
+            <text x="570" y="46" class="ann-sm" fill="#7a9ab8">hi / lo range</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Bottom row -->
+      <div class="brow">
+
+        <!-- Monthly precip -->
+        <div class="tile">
+          <div class="tlbl">Precipitation — monthly total (in)</div>
+          <div class="vztype">BAR</div>
+          <div class="ca" style="height:110px;">
+            <svg viewBox="0 0 270 110" preserveAspectRatio="none" style="width:100%;height:110px;">
+              <rect x="4"   y="30" width="16" height="72" fill="#4ca8ff" fill-opacity="0.72" rx="1"/>
+              <rect x="26"  y="38" width="16" height="64" fill="#4ca8ff" fill-opacity="0.68" rx="1"/>
+              <rect x="48"  y="44" width="16" height="58" fill="#4ca8ff" fill-opacity="0.62" rx="1"/>
+              <rect x="70"  y="62" width="16" height="40" fill="#4ca8ff" fill-opacity="0.48" rx="1"/>
+              <rect x="92"  y="76" width="16" height="26" fill="#4ca8ff" fill-opacity="0.36" rx="1"/>
+              <rect x="114" y="86" width="16" height="16" fill="#4ca8ff" fill-opacity="0.26" rx="1"/>
+              <rect x="136" y="92" width="16" height="10" fill="#4ca8ff" fill-opacity="0.20" rx="1"/>
+              <rect x="158" y="74" width="16" height="28" fill="#4ca8ff" fill-opacity="0.38" rx="1"/>
+              <rect x="180" y="56" width="16" height="46" fill="#4ca8ff" fill-opacity="0.55" rx="1"/>
+              <rect x="202" y="34" width="16" height="68" fill="#4ca8ff" fill-opacity="0.72" rx="1"/>
+              <rect x="224" y="24" width="16" height="78" fill="#4ca8ff" fill-opacity="0.80" rx="1"/>
+              <rect x="246" y="20" width="16" height="82" fill="#4ca8ff" fill-opacity="0.85" rx="1"/>
+              <!-- labels -->
+              <text x="5"   y="108" class="ann" fill="#4a7090">J</text>
+              <text x="27"  y="108" class="ann" fill="#4a7090">F</text>
+              <text x="49"  y="108" class="ann" fill="#4a7090">M</text>
+              <text x="71"  y="108" class="ann" fill="#4a7090">A</text>
+              <text x="93"  y="108" class="ann" fill="#4a7090">M</text>
+              <text x="115" y="108" class="ann" fill="#4a7090">J</text>
+              <text x="137" y="108" class="ann" fill="#4a7090">J</text>
+              <text x="159" y="108" class="ann" fill="#4a7090">A</text>
+              <text x="181" y="108" class="ann" fill="#4a7090">S</text>
+              <text x="203" y="108" class="ann" fill="#4a7090">O</text>
+              <text x="225" y="108" class="ann" fill="#4a7090">N</text>
+              <text x="247" y="108" class="ann" fill="#4a7090">D</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Wind rose -->
+        <div class="tile">
+          <div class="tlbl">Wind Rose — direction × frequency</div>
+          <div class="vztype">POLAR</div>
+          <div class="ca" style="height:110px;display:flex;align-items:center;justify-content:center;">
+            <svg viewBox="0 0 110 110" width="108" height="108">
+              <circle cx="55" cy="55" r="50" fill="#070b12" stroke="#1e2d40" stroke-width="0.6"/>
+              <circle cx="55" cy="55" r="33" fill="none" stroke="#1e2d40" stroke-width="0.5" stroke-dasharray="2,3"/>
+              <circle cx="55" cy="55" r="17" fill="none" stroke="#1e2d40" stroke-width="0.5" stroke-dasharray="2,3"/>
+              <line x1="55" y1="5"  x2="55" y2="105" stroke="#1e2d40" stroke-width="0.5"/>
+              <line x1="5"  y1="55" x2="105" y2="55" stroke="#1e2d40" stroke-width="0.5"/>
+              <line x1="20" y1="20" x2="90" y2="90"  stroke="#1e2d40" stroke-width="0.4"/>
+              <line x1="90" y1="20" x2="20" y2="90"  stroke="#1e2d40" stroke-width="0.4"/>
+              <!-- SW dominant -->
+              <path d="M55,55 L22,88 A38,38 0 0,1 15,72 Z" fill="#90cce8" fill-opacity="0.55"/>
+              <path d="M55,55 L15,72 A42,42 0 0,1 18,55 Z" fill="#90cce8" fill-opacity="0.35"/>
+              <!-- S -->
+              <path d="M55,55 L40,92 A26,26 0 0,1 55,95 Z" fill="#90cce8" fill-opacity="0.32"/>
+              <!-- W -->
+              <path d="M55,55 L8,65 A24,24 0 0,0 8,45 Z" fill="#90cce8" fill-opacity="0.28"/>
+              <!-- NE -->
+              <path d="M55,55 L78,24 A20,20 0 0,1 86,36 Z" fill="#90cce8" fill-opacity="0.22"/>
+              <text x="51" y="9"  class="ann-sm" fill="#4a7090">N</text>
+              <text x="51" y="108" class="ann-sm" fill="#4a7090">S</text>
+              <text x="3"  y="58" class="ann-sm" fill="#4a7090">W</text>
+              <text x="100" y="58" class="ann-sm" fill="#4a7090">E</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Humidity heatmap -->
+        <div class="tile">
+          <div class="tlbl">Avg Humidity — season × hour of day</div>
+          <div class="vztype">HEAT MAP</div>
+          <div class="ca" style="height:110px;padding:8px 10px;">
+            <svg viewBox="0 0 168 86" style="width:100%;height:86px;">
+              <text x="0" y="14"  class="ann" fill="#4a7090">WIN</text>
+              <text x="0" y="36"  class="ann" fill="#4a7090">SPR</text>
+              <text x="0" y="58"  class="ann" fill="#4a7090">SUM</text>
+              <text x="0" y="80"  class="ann" fill="#4a7090">FAL</text>
+              <g transform="translate(28,2)">
+                <!-- WIN -->
+                <rect x="0"   y="0" width="11" height="15" fill="#00c8ff" fill-opacity="0.88" rx="0.5"/>
+                <rect x="12"  y="0" width="11" height="15" fill="#00c8ff" fill-opacity="0.90" rx="0.5"/>
+                <rect x="24"  y="0" width="11" height="15" fill="#00c8ff" fill-opacity="0.86" rx="0.5"/>
+                <rect x="36"  y="0" width="11" height="15" fill="#00c8ff" fill-opacity="0.78" rx="0.5"/>
+                <rect x="48"  y="0" width="11" height="15" fill="#00c8ff" fill-opacity="0.64" rx="0.5"/>
+                <rect x="60"  y="0" width="11" height="15" fill="#00c8ff" fill-opacity="0.56" rx="0.5"/>
+                <rect x="72"  y="0" width="11" height="15" fill="#00c8ff" fill-opacity="0.58" rx="0.5"/>
+                <rect x="84"  y="0" width="11" height="15" fill="#00c8ff" fill-opacity="0.66" rx="0.5"/>
+                <rect x="96"  y="0" width="11" height="15" fill="#00c8ff" fill-opacity="0.76" rx="0.5"/>
+                <rect x="108" y="0" width="11" height="15" fill="#00c8ff" fill-opacity="0.85" rx="0.5"/>
+                <rect x="120" y="0" width="11" height="15" fill="#00c8ff" fill-opacity="0.88" rx="0.5"/>
+                <!-- SPR -->
+                <rect x="0"   y="17" width="11" height="15" fill="#00c8ff" fill-opacity="0.72" rx="0.5"/>
+                <rect x="12"  y="17" width="11" height="15" fill="#00c8ff" fill-opacity="0.74" rx="0.5"/>
+                <rect x="24"  y="17" width="11" height="15" fill="#00c8ff" fill-opacity="0.68" rx="0.5"/>
+                <rect x="36"  y="17" width="11" height="15" fill="#00c8ff" fill-opacity="0.54" rx="0.5"/>
+                <rect x="48"  y="17" width="11" height="15" fill="#00c8ff" fill-opacity="0.38" rx="0.5"/>
+                <rect x="60"  y="17" width="11" height="15" fill="#00c8ff" fill-opacity="0.28" rx="0.5"/>
+                <rect x="72"  y="17" width="11" height="15" fill="#00c8ff" fill-opacity="0.28" rx="0.5"/>
+                <rect x="84"  y="17" width="11" height="15" fill="#00c8ff" fill-opacity="0.36" rx="0.5"/>
+                <rect x="96"  y="17" width="11" height="15" fill="#00c8ff" fill-opacity="0.50" rx="0.5"/>
+                <rect x="108" y="17" width="11" height="15" fill="#00c8ff" fill-opacity="0.62" rx="0.5"/>
+                <rect x="120" y="17" width="11" height="15" fill="#00c8ff" fill-opacity="0.70" rx="0.5"/>
+                <!-- SUM -->
+                <rect x="0"   y="34" width="11" height="15" fill="#00c8ff" fill-opacity="0.52" rx="0.5"/>
+                <rect x="12"  y="34" width="11" height="15" fill="#00c8ff" fill-opacity="0.54" rx="0.5"/>
+                <rect x="24"  y="34" width="11" height="15" fill="#00c8ff" fill-opacity="0.48" rx="0.5"/>
+                <rect x="36"  y="34" width="11" height="15" fill="#00c8ff" fill-opacity="0.32" rx="0.5"/>
+                <rect x="48"  y="34" width="11" height="15" fill="#00c8ff" fill-opacity="0.14" rx="0.5"/>
+                <rect x="60"  y="34" width="11" height="15" fill="#00c8ff" fill-opacity="0.09" rx="0.5"/>
+                <rect x="72"  y="34" width="11" height="15" fill="#00c8ff" fill-opacity="0.10" rx="0.5"/>
+                <rect x="84"  y="34" width="11" height="15" fill="#00c8ff" fill-opacity="0.18" rx="0.5"/>
+                <rect x="96"  y="34" width="11" height="15" fill="#00c8ff" fill-opacity="0.34" rx="0.5"/>
+                <rect x="108" y="34" width="11" height="15" fill="#00c8ff" fill-opacity="0.46" rx="0.5"/>
+                <rect x="120" y="34" width="11" height="15" fill="#00c8ff" fill-opacity="0.52" rx="0.5"/>
+                <!-- FAL -->
+                <rect x="0"   y="51" width="11" height="15" fill="#00c8ff" fill-opacity="0.78" rx="0.5"/>
+                <rect x="12"  y="51" width="11" height="15" fill="#00c8ff" fill-opacity="0.80" rx="0.5"/>
+                <rect x="24"  y="51" width="11" height="15" fill="#00c8ff" fill-opacity="0.74" rx="0.5"/>
+                <rect x="36"  y="51" width="11" height="15" fill="#00c8ff" fill-opacity="0.60" rx="0.5"/>
+                <rect x="48"  y="51" width="11" height="15" fill="#00c8ff" fill-opacity="0.44" rx="0.5"/>
+                <rect x="60"  y="51" width="11" height="15" fill="#00c8ff" fill-opacity="0.34" rx="0.5"/>
+                <rect x="72"  y="51" width="11" height="15" fill="#00c8ff" fill-opacity="0.34" rx="0.5"/>
+                <rect x="84"  y="51" width="11" height="15" fill="#00c8ff" fill-opacity="0.42" rx="0.5"/>
+                <rect x="96"  y="51" width="11" height="15" fill="#00c8ff" fill-opacity="0.56" rx="0.5"/>
+                <rect x="108" y="51" width="11" height="15" fill="#00c8ff" fill-opacity="0.68" rx="0.5"/>
+                <rect x="120" y="51" width="11" height="15" fill="#00c8ff" fill-opacity="0.77" rx="0.5"/>
+                <!-- hour labels -->
+                <text x="0"   y="76" class="ann-sm" fill="#4a7090">12a</text>
+                <text x="46"  y="76" class="ann-sm" fill="#4a7090">8a</text>
+                <text x="82"  y="76" class="ann-sm" fill="#4a7090">2p</text>
+                <text x="112" y="76" class="ann-sm" fill="#4a7090">8p</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+      </div><!-- end brow -->
+
+    </div><!-- end left -->
+
+
+    <!-- ══════════ RIGHT ══════════ -->
+    <div class="right">
+
+      <!-- Day card: metrics -->
+      <div class="day-card" style="flex-shrink:0;">
+        <div class="day-dt">Feb 12, 2024</div>
+        <div class="day-sub">Tuesday &nbsp;·&nbsp; 288 obs</div>
+
+        <div class="dm">
+          <div>
+            <div class="dm-lbl">Temperature</div>
+            <div class="dm-sub">hi 48 · lo 38</div>
+          </div>
+          <div class="dm-val c-temp">43°F</div>
+        </div>
+        <div class="dm">
+          <div>
+            <div class="dm-lbl">Rain</div>
+            <div class="dm-sub">daily total</div>
+          </div>
+          <div class="dm-val c-rain">0.42"</div>
+        </div>
+        <div class="dm">
+          <div>
+            <div class="dm-lbl">Wind Gust</div>
+            <div class="dm-sub">avg 5 mph</div>
+          </div>
+          <div class="dm-val c-wind">14 mph</div>
+        </div>
+        <div class="dm">
+          <div>
+            <div class="dm-lbl">Pressure</div>
+            <div class="dm-sub">trend ↓ falling</div>
+          </div>
+          <div class="dm-val c-pressure">29.74"</div>
+        </div>
+        <div class="dm">
+          <div>
+            <div class="dm-lbl">Humidity</div>
+            <div class="dm-sub">avg</div>
+          </div>
+          <div class="dm-val c-humid">81%</div>
+        </div>
+        <div class="dm" style="border-bottom:none;">
+          <div>
+            <div class="dm-lbl">Peak UV</div>
+            <div class="dm-sub">at 12:35 pm</div>
+          </div>
+          <div class="dm-val c-uv">1.4</div>
+        </div>
+      </div>
+
+      <!-- Wind gust timeline for selected day — NEW, not a temp repeat -->
+      <div class="tile grow">
+        <div class="tlbl">Wind gust — selected day, 5-min</div>
+        <div class="vztype">AREA</div>
+        <div class="ca" style="height:calc(100% - 28px);">
+          <svg viewBox="0 0 220 110" preserveAspectRatio="none" style="width:100%;height:100%;">
+            <defs>
+              <linearGradient id="wg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%"   stop-color="#90cce8" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#90cce8" stop-opacity="0.02"/>
+              </linearGradient>
+            </defs>
+            <path d="M0,95 C10,93 20,90 35,82 C50,74 60,55 75,42 C85,32 95,38 105,50
+                     C115,62 125,80 140,85 C155,90 170,88 185,78 C198,70 210,65 220,62
+                     L220,110 L0,110 Z"
+              fill="url(#wg)"/>
+            <path d="M0,95 C10,93 20,90 35,82 C50,74 60,55 75,42 C85,32 95,38 105,50
+                     C115,62 125,80 140,85 C155,90 170,88 185,78 C198,70 210,65 220,62"
+              stroke="#90cce8" stroke-width="1.6" fill="none" stroke-opacity="0.85"/>
+            <!-- peak annotation -->
+            <circle cx="75" cy="42" r="3" fill="#90cce8" fill-opacity="0.6"/>
+            <text x="78" y="38" class="ann-sm" fill="#7a9ab8">14 mph</text>
+            <!-- x labels -->
+            <text x="2"   y="108" class="ann-sm" fill="#4a7090">12a</text>
+            <text x="98"  y="108" class="ann-sm" fill="#4a7090">12p</text>
+            <text x="196" y="108" class="ann-sm" fill="#4a7090">12a</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Pressure for selected day -->
+      <div class="tile" style="height:82px;flex-shrink:0;">
+        <div class="tlbl">Barometric pressure — selected day (inHg)</div>
+        <div class="vztype">LINE</div>
+        <div class="ca" style="height:50px;">
+          <svg viewBox="0 0 220 50" preserveAspectRatio="none" style="width:100%;height:50px;">
+            <path d="M0,22 C30,20 60,22 90,26 C120,30 150,34 180,36 C198,37 210,36 220,35"
+              stroke="#c084fc" stroke-width="1.5" fill="none" stroke-opacity="0.85"/>
+            <text x="2"   y="48" class="ann-sm" fill="#4a7090">12a</text>
+            <text x="98"  y="48" class="ann-sm" fill="#4a7090">12p</text>
+            <text x="196" y="48" class="ann-sm" fill="#4a7090">12a</text>
+          </svg>
+        </div>
+      </div>
+
+    </div><!-- end right -->
+
+  </div><!-- end body -->
+</div><!-- end report -->
+
+<!-- page 2 options -->
+<div class="expand">
+  <div class="expand-title">→ PAGE 2 OPTIONS — ADD IN ~1 WEEK WITHOUT TOUCHING PAGE 1</div>
+  <div class="expand-grid">
+    <div class="ep">
+      <div class="ep-name">A · WIND & ATMOSPHERE</div>
+      <div class="ep-item"><span>Full wind rose</span> as hero</div>
+      <div class="ep-item"><span>Gust by month</span> box plot</div>
+      <div class="ep-item"><span>Pressure</span> all-time trend</div>
+    </div>
+    <div class="ep">
+      <div class="ep-name">B · SOLAR & SEASONS</div>
+      <div class="ep-item"><span>Solar radiation</span> hour × month heatmap</div>
+      <div class="ep-item"><span>UV histogram</span> by month</div>
+      <div class="ep-item"><span>Temp vs solar</span> scatter</div>
+    </div>
+    <div class="ep">
+      <div class="ep-name">C · FULL DAY EXPLORER</div>
+      <div class="ep-item">Move right panel here, <span>full resolution</span></div>
+      <div class="ep-item">All 6 variables at <span>5-min scale</span></div>
+      <div class="ep-item">Storm storytelling for <span>interviews</span></div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
