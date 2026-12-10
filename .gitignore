@@ -13,3 +13,9 @@ __pycache__/
 .ipynb_checkpoints/
 tempest archive/
 *.numbers
+*.zip
+
+# tempest_lambda holds the installed packages for the Lambda zip. Only the source and requirements are tracked.
+tempest_lambda/*
+!tempest_lambda/lambda_function.py
+!tempest_lambda/requirements.txt
