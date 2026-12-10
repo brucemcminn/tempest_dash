@@ -7,8 +7,9 @@ __pycache__/
 *.csv
 *.pbix
 .DS_Store
-.envx
-.pem
+.env
+*.pem
 .vscode/
 .ipynb_checkpoints/
 tempest archive/
+*.numbers
